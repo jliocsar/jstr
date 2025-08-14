@@ -84,8 +84,8 @@ Output:
 
 ```json
 {
-  "abc:name": "Test",
-  "abc:devDependencies": { "foo": "1.0.0" }
+  "bar:name": "Test",
+  "bar:devDependencies": { "foo": "1.0.0" }
 }
 ```
 
