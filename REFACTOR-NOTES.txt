@@ -1,0 +1,4 @@
+- Need docs (mintlify)
+- Finish workflow
+- Make the postinstall script work properly
+

@@ -1,50 +1,58 @@
 {
-  "name": "@jliocsar/jstr",
-  "version": "0.3.7",
-  "description": "Simple JavaScript CLI tool to read and parse JSON files",
-  "author": "JC (https://github.com/jliocsar)",
-  "license": "MIT",
-  "engineStrict": true,
-  "browsers": false,
-  "main": "jstr",
-  "scripts": {
-    "build": "bun build.js"
-  },
-  "dependencies": {
-    "@fast-csv/format": "latest",
-    "@mobily/ts-belt": "latest",
-    "clipboardy": "latest",
-    "colorette": "latest",
-    "minimist": "latest",
-    "notation": "latest",
-    "safe-eval": "latest"
-  },
-  "files": [
-    "jstr",
-    "jstr.bun",
-    "api.js",
-    "jstr.js"
-  ],
-  "bin": {
-    "jstr": "jstr",
-    "jstr.bun": "jstr.bun"
-  },
-  "keywords": [
-    "json",
-    "cli",
-    "parsing",
-    "parse",
-    "stringify"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git://github.com/jliocsar/jstr.git"
-  },
-  "homepage": "https://github.com/jliocsar/jstr",
-  "bugs": {
-    "url": "https://github.com/jliocsar/jstr/issues"
-  },
-  "contributors": [
-    "JC (https://github.com/jliocsar)"
-  ]
+	"$schema": "https://json.schemastore.org/package",
+	"name": "@jliocsar/jstr",
+	"version": "0.3.7",
+	"license": "MIT",
+	"author": "JC (https://github.com/jliocsar)",
+	"description": "Simple JavaScript CLI tool to read and parse JSON files",
+	"type": "module",
+	"engineStrict": true,
+	"browsers": false,
+	"homepage": "https://github.com/jliocsar/jstr",
+	"bugs": {
+		"url": "https://github.com/jliocsar/jstr/issues"
+	},
+	"contributors": [
+		"JC (https://github.com/jliocsar)"
+	],
+	"keywords": [
+		"json",
+		"cli",
+		"parsing",
+		"parse",
+		"stringify"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git://github.com/jliocsar/jstr.git"
+	},
+	"dependencies": {
+		"@danielx/civet": "0.11.0",
+		"colorette": "2.0.20",
+		"comptime.ts": "0.8.0",
+		"csv-parse": "6.1.0",
+		"jackspeak": "4.1.1",
+		"zod": "4.1.13"
+	},
+	"devDependencies": {
+		"@types/bun": "1.3.3",
+		"oxlint": "1.31.0",
+		"oxlint-tsgolint": "0.8.3"
+	},
+	"main": "./dist/api.js",
+	"types": "./dist/api.d.ts",
+	"bin": {
+		"jstr": "./dist/cli.js"
+	},
+	"exports": {
+		".": {
+			"import": "./dist/api.js",
+			"types": "./dist/api.d.ts"
+		}
+	},
+	"scripts": {
+		"build": "bun build.ts",
+		"test": "bun test --concurrent",
+		"lint": "oxlint --type-aware"
+	}
 }
